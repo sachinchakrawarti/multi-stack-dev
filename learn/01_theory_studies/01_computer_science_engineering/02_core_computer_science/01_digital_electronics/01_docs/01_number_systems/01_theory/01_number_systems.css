@@ -1,0 +1,579 @@
+/* =========================================================
+   01_number_systems.css
+   Colorful Handwritten Notebook Style for GATE CSE Notes
+   ========================================================= */
+
+:root {
+    --paper: #fffcf0;
+    --ink: #1e1e2f;
+    --heading: #2a2a4a;
+    --line: #e4d5b6;
+    --margin-line: #efb0b0;
+    --code-bg: #f5f2e8;
+    --border: #c9c3b5;
+    --highlight-yellow: #fff3b0;
+    --highlight-pink: #ffd9e6;
+    --highlight-blue: #d3efff;
+    --highlight-green: #d6f5d6;
+    --highlight-purple: #e8d5ff;
+    --highlight-orange: #ffe0b5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #fef9e8;
+    background-image: radial-gradient(circle, #f5e6c6 1px, transparent 1px);
+    background-size: 28px 28px;
+    font-family: 'Patrick Hand', 'Kalam', 'Caveat', cursive;
+    padding: 2rem 1.2rem 4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--ink);
+}
+
+/* =========================================================
+   PDF BUTTON
+   ========================================================= */
+.pdf-button-container {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1rem;
+    padding: 0 0.5rem;
+}
+
+.pdf-btn {
+    background: #b13e3e;
+    color: #fffcf0;
+    border: none;
+    padding: 0.8rem 1.8rem;
+    font-family: 'Kalam', cursive;
+    font-size: 1.3rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #7a2626, 0 6px 12px rgba(0, 0, 0, 0.15);
+    transition: all 0.1s ease;
+    letter-spacing: 0.5px;
+    border: 2px solid #d46a6a;
+}
+
+.pdf-btn:hover {
+    background: #c94a4a;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 #7a2626, 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.pdf-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 3px 0 #7a2626, 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* =========================================================
+   NOTEBOOK CONTAINER
+   ========================================================= */
+.notebook {
+    max-width: 1000px;
+    width: 100%;
+    background: var(--paper);
+    border-radius: 28px;
+    box-shadow: 
+        0 10px 25px rgba(0, 0, 0, 0.1),
+        0 0 0 3px #f7d9aa,
+        0 0 0 6px #fceec9,
+        0 0 0 9px #e7cba5;
+    padding: 2.8rem 2.5rem 3rem;
+    position: relative;
+    border: 1px solid #eedbac;
+    transform: rotate(0.3deg);
+    transition: transform 0.2s;
+    margin-bottom: 2rem;
+}
+
+/* Notebook paper lines */
+.notebook::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: repeating-linear-gradient(transparent, transparent 29px, #e4d5b6 30px);
+    pointer-events: none;
+    border-radius: 28px;
+    opacity: 0.3;
+    z-index: 0;
+}
+
+/* Red margin line */
+.notebook::after {
+    content: "";
+    position: absolute;
+    top: 20px;
+    left: 60px;
+    bottom: 20px;
+    width: 2px;
+    background: #efb0b0;
+    opacity: 0.5;
+    z-index: 1;
+    border-radius: 2px;
+}
+
+.notebook > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* =========================================================
+   HEADINGS
+   ========================================================= */
+h1 {
+    font-family: 'Caveat', cursive;
+    font-size: 4.2rem;
+    font-weight: 700;
+    color: #b13e3e;
+    text-shadow: 4px 4px 0 #fad1b0, 7px 7px 0 rgba(255, 200, 150, 0.4);
+    letter-spacing: 1px;
+    margin-bottom: 0.2rem;
+    line-height: 1.2;
+    transform: rotate(-1deg);
+    text-align: center;
+    word-break: break-word;
+}
+
+.subhead {
+    font-family: 'Kalam', cursive;
+    font-weight: 400;
+    font-size: 1.8rem;
+    text-align: center;
+    color: #326a6e;
+    margin-top: -0.5rem;
+    margin-bottom: 2rem;
+    background: #e4f5f0;
+    display: inline-block;
+    padding: 0.2rem 1.8rem;
+    border-radius: 60px;
+    transform: rotate(0.8deg);
+    box-shadow: 0 4px 0 #b1d9d0;
+    border: 2px dashed #64a6a0;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+h2 {
+    font-family: 'Caveat', cursive;
+    font-size: 2.6rem;
+    color: #2b5f8a;
+    border-bottom: 5px wavy #f0b27a;
+    display: inline-block;
+    padding-bottom: 0.2rem;
+    margin-top: 2.2rem;
+    margin-bottom: 1rem;
+    letter-spacing: 0.5px;
+    text-shadow: 2px 2px 0 #ffd8b0;
+    transform: rotate(-0.5deg);
+}
+
+h3 {
+    font-family: 'Kalam', cursive;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #a54b7a;
+    margin: 1.8rem 0 0.8rem;
+    background: linear-gradient(145deg, #fce8f0, #fff0f0);
+    display: inline-block;
+    padding: 0.1rem 1rem 0.1rem 1.5rem;
+    border-radius: 40px 10px 40px 10px;
+    border-left: 8px solid #e27b9e;
+    box-shadow: 3px 3px 0 #eac1d1;
+}
+
+p, li {
+    font-family: 'Patrick Hand', 'Kalam', cursive;
+    font-size: 1.35rem;
+    line-height: 1.7;
+    color: #1e2b3a;
+}
+
+ul, ol {
+    padding-left: 2rem;
+    margin: 0.8rem 0 1.2rem;
+}
+
+li {
+    margin-bottom: 0.3rem;
+}
+
+/* =========================================================
+   HIGHLIGHTS
+   ========================================================= */
+.highlight-pink {
+    background: var(--highlight-pink);
+    padding: 0.1rem 0.5rem;
+    border-radius: 16px 4px 16px 4px;
+    font-weight: 700;
+    color: #a12b5e;
+    box-decoration-break: clone;
+}
+
+.highlight-yellow {
+    background: var(--highlight-yellow);
+    padding: 0.1rem 0.5rem;
+    border-radius: 12px 2px 12px 2px;
+    font-weight: 700;
+    color: #7a5c00;
+}
+
+.highlight-blue {
+    background: var(--highlight-blue);
+    padding: 0.1rem 0.5rem;
+    border-radius: 20px 5px 20px 5px;
+    font-weight: 700;
+    color: #165a7a;
+}
+
+.highlight-green {
+    background: var(--highlight-green);
+    padding: 0.1rem 0.6rem;
+    border-radius: 5px 18px 5px 18px;
+    font-weight: 700;
+    color: #216d21;
+}
+
+.highlight-purple {
+    background: var(--highlight-purple);
+    padding: 0.1rem 0.5rem;
+    border-radius: 18px 4px 18px 4px;
+    font-weight: 700;
+    color: #5e2b8a;
+}
+
+.highlight-orange {
+    background: var(--highlight-orange);
+    padding: 0.1rem 0.5rem;
+    border-radius: 8px 16px 8px 16px;
+    font-weight: 700;
+    color: #9a4a00;
+}
+
+/* =========================================================
+   CARDS
+   ========================================================= */
+.card {
+    background: #fffbf2;
+    border: 3px dashed #c7a56b;
+    border-radius: 25px 8px 25px 8px;
+    padding: 1.5rem 2rem;
+    margin: 1.8rem 0;
+    box-shadow: 8px 8px 0 #dfceb4, 0 6px 18px rgba(120, 80, 20, 0.1);
+    transition: all 0.1s;
+}
+
+.card-blue {
+    background: #f2fcff;
+    border-color: #7fb7c7;
+    box-shadow: 8px 8px 0 #b8dee9;
+}
+
+.card-yellow {
+    background: #fff9e5;
+    border-color: #e4c27a;
+    box-shadow: 8px 8px 0 #f0e0b0;
+}
+
+.card-pink {
+    background: #fff5f8;
+    border-color: #e7a6b9;
+    box-shadow: 8px 8px 0 #f7cdd8;
+}
+
+.card-green {
+    background: #f2fff2;
+    border-color: #8bc78b;
+    box-shadow: 8px 8px 0 #c1e6c1;
+}
+
+.card-purple {
+    background: #faf5ff;
+    border-color: #c9a6e7;
+    box-shadow: 8px 8px 0 #e0cdf0;
+}
+
+/* =========================================================
+   TABLES
+   ========================================================= */
+.conversion-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+    margin: 1.5rem 0;
+}
+
+.conversion-table th {
+    font-family: 'Kalam', cursive;
+    font-weight: 700;
+    font-size: 1.3rem;
+    background: #f3d9b1;
+    color: #4c2e1a;
+    padding: 0.8rem 1rem;
+    border-radius: 15px 15px 5px 5px;
+    border: 2px solid #caa87b;
+    text-align: center;
+}
+
+.conversion-table td {
+    background: #fef7e9;
+    padding: 0.7rem 1rem;
+    border: 2px solid #e9cfaa;
+    border-radius: 12px;
+    font-size: 1.25rem;
+    text-align: center;
+    font-weight: 500;
+}
+
+.conversion-table tr:nth-child(odd) td {
+    background: #fffbf0;
+}
+
+/* =========================================================
+   MATH
+   ========================================================= */
+.math-inline {
+    font-family: 'Patrick Hand', 'Kalam', cursive;
+    background: #f0f2f5;
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.big-math {
+    font-size: 1.6rem;
+    background: #fcf2db;
+    display: inline-block;
+    padding: 0.2rem 1rem;
+    border-radius: 20px;
+    font-weight: 700;
+    color: #1f4e5f;
+}
+
+.MathJax {
+    font-size: 1.2rem !important;
+}
+
+/* =========================================================
+   STICKY NOTES
+   ========================================================= */
+.sticky-note {
+    background: #ffffb5;
+    padding: 1.2rem 1.5rem;
+    border-radius: 4px 20px 4px 20px;
+    box-shadow: 6px 6px 0 #e0d6a8;
+    font-family: 'Caveat', cursive;
+    font-size: 1.6rem;
+    color: #43523b;
+    border-left: 10px solid #f7c35c;
+    margin: 1.5rem 0;
+    transform: rotate(-0.6deg);
+    max-width: 90%;
+}
+
+.sticky-note strong {
+    color: #b64516;
+    font-size: 1.8rem;
+}
+
+.sticky-note-blue {
+    background: #d6f0ff;
+    border-left-color: #4a9bd9;
+    box-shadow: 6px 6px 0 #b0d4e8;
+    color: #1a4058;
+}
+
+.sticky-note-green {
+    background: #d9f5d9;
+    border-left-color: #5cb85c;
+    box-shadow: 6px 6px 0 #b3e0b3;
+    color: #1e4a1e;
+}
+
+/* =========================================================
+   DIVIDER
+   ========================================================= */
+.divider {
+    height: 8px;
+    background: linear-gradient(90deg, #f7c1c1, #f7e1b5, #b8e0c4, #b5d8f0, #dfc1f0);
+    border-radius: 10px;
+    width: 80%;
+    margin: 2rem auto;
+    opacity: 0.7;
+    transform: rotate(0.4deg);
+}
+
+/* =========================================================
+   CODE BLOCKS
+   ========================================================= */
+code {
+    font-family: "Courier New", monospace;
+    font-size: 0.9em;
+    background: rgba(245, 242, 232, 0.9);
+    border: 1px solid #d5d0c5;
+    border-radius: 4px;
+    padding: 2px 6px;
+}
+
+pre {
+    position: relative;
+    margin: 1.5rem 0.5rem;
+    padding: 1.2rem 1.5rem;
+    background: var(--code-bg);
+    border-left: 4px solid #b58b5a;
+    border-radius: 3px;
+    overflow-x: auto;
+    box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.08);
+    transform: rotate(-0.15deg);
+}
+
+pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: "Courier New", monospace;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #2d2d2d;
+}
+
+/* =========================================================
+   ROTATIONS
+   ========================================================= */
+.rotate-left {
+    transform: rotate(-1.2deg);
+}
+.rotate-right {
+    transform: rotate(1deg);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 700px) {
+    .notebook {
+        padding: 1.8rem 1.2rem;
+    }
+    .notebook::after {
+        left: 30px;
+    }
+    h1 {
+        font-size: 2.8rem;
+    }
+    h2 {
+        font-size: 2rem;
+    }
+    h3 {
+        font-size: 1.6rem;
+    }
+    p, li {
+        font-size: 1.15rem;
+    }
+    pre {
+        padding: 0.8rem 1rem;
+    }
+    .conversion-table th,
+    .conversion-table td {
+        padding: 0.4rem 0.5rem;
+        font-size: 1rem;
+    }
+    .pdf-btn {
+        font-size: 1.1rem;
+        padding: 0.6rem 1.2rem;
+    }
+}
+
+/* =========================================================
+   PRINT / PDF STYLES
+   ========================================================= */
+@media print {
+    /* Hide non-essential UI */
+    .no-print,
+    .pdf-button-container {
+        display: none !important;
+    }
+
+    /* Reset body background for clean PDF */
+    body {
+        background: #fffcf0 !important;
+        background-image: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+        min-height: auto !important;
+    }
+
+    /* Remove notebook rotation & shadows for print */
+    .notebook {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+        border-radius: 0 !important;
+        transform: none !important;
+        margin: 0 !important;
+        padding: 1.5cm !important;
+        max-width: 100% !important;
+        background: #fffcf0 !important;
+        page-break-inside: auto;
+    }
+
+    .notebook::before {
+        opacity: 0.15 !important;
+    }
+
+    .notebook::after {
+        opacity: 0.3 !important;
+    }
+
+    /* Page break control */
+    h1, h2, h3 {
+        page-break-after: avoid;
+        page-break-inside: avoid;
+    }
+
+    .card, .sticky-note, pre, table {
+        page-break-inside: avoid;
+    }
+
+    /* Ensure MathJax renders clearly */
+    mjx-container {
+        page-break-inside: avoid;
+    }
+
+    /* Reduce shadows for print */
+    .card {
+        box-shadow: 3px 3px 0 #dfceb4 !important;
+    }
+
+    .card-blue { box-shadow: 3px 3px 0 #b8dee9 !important; }
+    .card-yellow { box-shadow: 3px 3px 0 #f0e0b0 !important; }
+    .card-pink { box-shadow: 3px 3px 0 #f7cdd8 !important; }
+    .card-green { box-shadow: 3px 3px 0 #c1e6c1 !important; }
+    .card-purple { box-shadow: 3px 3px 0 #e0cdf0 !important; }
+
+    /* Avoid colors disappearing */
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* Set page margins */
+    @page {
+        margin: 1cm;
+        size: A4;
+    }
+}

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Systems · GATE CSE · Colorful Handwritten Notes</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Kalam:wght@300;400;700&family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+
+    <!-- MathJax -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    <link rel="stylesheet" href="01_number_systems.css">
+</head>
+<body>
+    <!-- PDF Download Button (Hidden on Print) -->
+    <div class="pdf-button-container no-print">
+        <button id="download-pdf-btn" class="pdf-btn">📄 Download as PDF</button>
+    </div>
+
+    <div class="notebook" id="notebook-content">
+        <h1>Number Systems</h1>
+        <div style="text-align: center; margin-bottom: 0.5rem;">
+            <span class="subhead">📘 GATE CSE · handwritten notes ✍️</span>
+        </div>
+
+        <!-- ========= 1. INTRODUCTION ========= -->
+        <div class="card card-yellow rotate-left" style="margin-top: 0.5rem;">
+            <p style="font-size: 1.5rem; font-family: 'Caveat', cursive; color: #5f3b1c;">
+                🌟 A <span class="highlight-pink">number system</span> is a method of representing numbers using a specific set of symbols and rules.<br>
+                In digital electronics & CS, numbers use different <span class="highlight-blue">bases</span> (radix).
+            </p>
+        </div>
+
+        <h2>1. Common Bases</h2>
+        <div class="card card-blue">
+            <table class="conversion-table">
+                <thead>
+                    <tr><th>Number System</th><th>Base</th><th>Digits</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><span class="highlight-yellow">Binary</span></td><td>2</td><td><code>0, 1</code></td></tr>
+                    <tr><td><span class="highlight-green">Octal</span></td><td>8</td><td><code>0–7</code></td></tr>
+                    <tr><td><span class="highlight-pink">Decimal</span></td><td>10</td><td><code>0–9</code></td></tr>
+                    <tr><td><span class="highlight-purple">Hexadecimal</span></td><td>16</td><td><code>0–9, A–F</code></td></tr>
+                </tbody>
+            </table>
+            <p>💡 In hex: <span class="math-inline">\(A=10, B=11, C=12, D=13, E=14, F=15\)</span></p>
+        </div>
+
+        <!-- ========= 2. POSITIONAL SYSTEM ========= -->
+        <h2>2. Positional Number System</h2>
+        <div class="card card-pink">
+            <p>Value of a digit depends on: <span class="highlight-yellow">digit</span>, <span class="highlight-blue">position</span>, and <span class="highlight-green">base</span>.</p>
+            <p>For a number: $$(d_n d_{n-1} \ldots d_1 d_0 . d_{-1} d_{-2} \ldots d_{-m})_r$$</p>
+            <p>Decimal value: $$\sum_{i=-m}^{n} d_i r^i$$</p>
+            <div style="background: #fff1e0; padding: 1rem; border-radius: 20px; margin-top: 0.8rem;">
+                <p style="font-family: 'Caveat', cursive; font-size: 1.6rem;">📌 Example: \( (1011)_2 \) to decimal</p>
+                <p>\( = 1(2^3) + 0(2^2) + 1(2^1) + 1(2^0) \)</p>
+                <p>\( = 8 + 0 + 2 + 1 = \boxed{11} \)</p>
+            </div>
+        </div>
+
+        <!-- ========= 3. DECIMAL ========= -->
+        <h2>3. Decimal System (Base 10)</h2>
+        <div class="card card-green">
+            <p>Digits: <span class="highlight-yellow">0 1 2 3 4 5 6 7 8 9</span></p>
+            <p>Example: \( (572.34)_{10} \)</p>
+            <p>\( = 5(10^2) + 7(10^1) + 2(10^0) + 3(10^{-1}) + 4(10^{-2}) \)</p>
+            <p>\( = 500 + 70 + 2 + 0.3 + 0.04 = \boxed{572.34} \)</p>
+        </div>
+
+        <!-- ========= 4. BINARY ========= -->
+        <h2>4. Binary System (Base 2)</h2>
+        <div class="card card-blue">
+            <p>Digits: <span class="highlight-blue">0 and 1</span> (called <em>bits</em>)</p>
+            <p>Example: \( (110101)_2 \)</p>
+            <p>\( = 1(2^5) + 1(2^4) + 0(2^3) + 1(2^2) + 0(2^1) + 1(2^0) \)</p>
+            <p>\( = 32 + 16 + 0 + 4 + 0 + 1 = \boxed{53} \)</p>
+        </div>
+
+        <!-- ========= 5. OCTAL ========= -->
+        <h2>5. Octal System (Base 8)</h2>
+        <div class="card card-purple">
+            <p>Digits: <span class="highlight-green">0 1 2 3 4 5 6 7</span></p>
+            <p>Each octal digit = <span class="highlight-yellow">3 binary bits</span></p>
+            <table class="conversion-table">
+                <thead><tr><th>Octal</th><th>Binary</th></tr></thead>
+                <tbody>
+                    <tr><td>0</td><td>000</td></tr>
+                    <tr><td>1</td><td>001</td></tr>
+                    <tr><td>2</td><td>010</td></tr>
+                    <tr><td>3</td><td>011</td></tr>
+                    <tr><td>4</td><td>100</td></tr>
+                    <tr><td>5</td><td>101</td></tr>
+                    <tr><td>6</td><td>110</td></tr>
+                    <tr><td>7</td><td>111</td></tr>
+                </tbody>
+            </table>
+            <p>Example: \( (725)_8 = 7(8^2) + 2(8^1) + 5(8^0) = 448 + 16 + 5 = \boxed{469} \)</p>
+        </div>
+
+        <!-- ========= 6. HEXADECIMAL ========= -->
+        <h2>6. Hexadecimal System (Base 16)</h2>
+        <div class="card card-pink">
+            <p>Digits: <span class="highlight-purple">0–9, A–F</span> where A=10, B=11, C=12, D=13, E=14, F=15</p>
+            <p>Each hex digit = <span class="highlight-blue">4 binary bits</span></p>
+            <table class="conversion-table">
+                <thead><tr><th>Hex</th><th>Decimal</th><th>Binary</th></tr></thead>
+                <tbody>
+                    <tr><td>0</td><td>0</td><td>0000</td></tr>
+                    <tr><td>1</td><td>1</td><td>0001</td></tr>
+                    <tr><td>2</td><td>2</td><td>0010</td></tr>
+                    <tr><td>3</td><td>3</td><td>0011</td></tr>
+                    <tr><td>4</td><td>4</td><td>0100</td></tr>
+                    <tr><td>5</td><td>5</td><td>0101</td></tr>
+                    <tr><td>6</td><td>6</td><td>0110</td></tr>
+                    <tr><td>7</td><td>7</td><td>0111</td></tr>
+                    <tr><td>8</td><td>8</td><td>1000</td></tr>
+                    <tr><td>9</td><td>9</td><td>1001</td></tr>
+                    <tr><td>A</td><td>10</td><td>1010</td></tr>
+                    <tr><td>B</td><td>11</td><td>1011</td></tr>
+                    <tr><td>C</td><td>12</td><td>1100</td></tr>
+                    <tr><td>D</td><td>13</td><td>1101</td></tr>
+                    <tr><td>E</td><td>14</td><td>1110</td></tr>
+                    <tr><td>F</td><td>15</td><td>1111</td></tr>
+                </tbody>
+            </table>
+            <p>Example: \( (2AF)_{16} = 2(16^2) + 10(16^1) + 15(16^0) = 512 + 160 + 15 = \boxed{687} \)</p>
+        </div>
+
+        <!-- ========= 7. RELATIONSHIP ========= -->
+        <h2>7. Relationship Between Bases</h2>
+        <div class="sticky-note rotate-right">
+            <strong>⚡ GATE favourite:</strong> \(2^3 = 8\) → <span class="highlight-green">1 octal digit = 3 binary bits</span><br>
+            \(2^4 = 16\) → <span class="highlight-blue">1 hex digit = 4 binary bits</span>
+        </div>
+        <p>This makes binary ↔ octal and binary ↔ hex conversions very easy!</p>
+
+        <!-- ========= 8. BINARY PLACE VALUES ========= -->
+        <h2>8. Binary Place Values</h2>
+        <div class="card card-yellow">
+            <p>Integer: \(2^n \ldots 2^3 \; 2^2 \; 2^1 \; 2^0\)</p>
+            <p>Example: <code>32 16 8 4 2 1</code> = \(2^5\;2^4\;2^3\;2^2\;2^1\;2^0\)</p>
+            <p>Fractional: \(2^{-1} \; 2^{-2} \; 2^{-3} \; 2^{-4} \ldots\) = \(1/2 \; 1/4 \; 1/8 \; 1/16 \ldots\)</p>
+        </div>
+
+        <!-- ========= 9. BINARY FRACTIONS ========= -->
+        <h2>9. Binary Fractions</h2>
+        <div class="card card-blue">
+            <p>Example: \( (101.101)_2 \)</p>
+            <p>Integer part: \(1(2^2) + 0(2^1) + 1(2^0) = 4 + 0 + 1 = 5\)</p>
+            <p>Fractional part: \(1(2^{-1}) + 0(2^{-2}) + 1(2^{-3}) = 1/2 + 0 + 1/8 = 0.625\)</p>
+            <p style="font-size: 1.8rem; font-family: 'Caveat';">✅ \( (101.101)_2 = \boxed{5.625_{10}} \)</p>
+        </div>
+
+        <!-- ========= 10. MSB & LSB ========= -->
+        <h2>10. MSB & LSB</h2>
+        <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+            <div class="card card-green" style="flex: 1;">
+                <h3 style="margin-top: 0;">MSB</h3>
+                <p><span class="highlight-pink">Most Significant Bit</span> — leftmost bit</p>
+                <pre><code>101101
+↑
+MSB</code></pre>
+                <p>Highest positional weight</p>
+            </div>
+            <div class="card card-purple" style="flex: 1;">
+                <h3 style="margin-top: 0;">LSB</h3>
+                <p><span class="highlight-blue">Least Significant Bit</span> — rightmost bit</p>
+                <pre><code>101101
+     ↑
+    LSB</code></pre>
+                <p>Lowest positional weight (\(2^0 = 1\))</p>
+            </div>
+        </div>
+
+        <!-- ========= 11. BIT & BYTE ========= -->
+        <h2>11. Bit & Byte</h2>
+        <div class="card card-yellow">
+            <p><span class="highlight-yellow">1 bit</span> = 0 or 1</p>
+            <p><span class="highlight-green">1 byte</span> = 8 bits</p>
+            <pre><code>4 bits  = nibble
+8 bits  = byte
+16 bits = 2 bytes
+32 bits = 4 bytes
+64 bits = 8 bytes</code></pre>
+        </div>
+
+        <!-- ========= 12. RADIX REPRESENTATION ========= -->
+        <h2>12. Radix Representation</h2>
+        <div class="card card-pink">
+            <p>Subscript indicates base: \( (1010)_2 \), \( (27)_8 \), \( (123)_{10} \), \( (2F)_{16} \)</p>
+            <p>When base is obvious, decimal is written without subscript.</p>
+        </div>
+
+        <!-- ========= 13. GENERAL BASE ========= -->
+        <h2>13. General Base Representation</h2>
+        <div class="card card-blue">
+            <p>For base \(r\), valid digits: \(0, 1, 2, \ldots, r-1\)</p>
+            <ul>
+                <li>Base 2 → <code>0–1</code></li>
+                <li>Base 5 → <code>0–4</code></li>
+                <li>Base 8 → <code>0–7</code></li>
+                <li>Base 10 → <code>0–9</code></li>
+                <li>Base 16 → <code>0–15</code></li>
+            </ul>
+            <p><strong>Important:</strong> \(0 \leq d < r\)</p>
+            <pre><code>(102)₂  → invalid
+(128)₈  → invalid
+(19)₁₀  → valid
+(1F)₁₆  → valid</code></pre>
+        </div>
+
+        <!-- ========= 14. ANY BASE TO DECIMAL ========= -->
+        <h2>14. Any Base → Decimal</h2>
+        <div class="card card-green">
+            <p>Use positional expansion: \(a_n r^n + a_{n-1} r^{n-1} + \cdots + a_1 r + a_0\)</p>
+            <p>Example: \( (132)_5 = 1(5^2) + 3(5^1) + 2(5^0) = 25 + 15 + 2 = \boxed{42} \)</p>
+        </div>
+
+        <!-- ========= 15. DECIMAL TO BINARY ========= -->
+        <h2>15. Decimal → Binary</h2>
+        <div class="card card-yellow">
+            <p>Repeatedly divide by 2, record remainders, read <span class="highlight-pink">bottom to top</span>.</p>
+            <p>Example: \( (25)_{10} \)</p>
+            <pre><code>25 ÷ 2 = 12 remainder 1
+12 ÷ 2 =  6 remainder 0
+ 6 ÷ 2 =  3 remainder 0
+ 3 ÷ 2 =  1 remainder 1
+ 1 ÷ 2 =  0 remainder 1</code></pre>
+            <p>Read bottom to top: <code>11001</code> → \(\boxed{25_{10} = 11001_2}\)</p>
+        </div>
+
+        <!-- ========= 16. DECIMAL TO OCTAL ========= -->
+        <h2>16. Decimal → Octal</h2>
+        <div class="card card-purple">
+            <p>Repeatedly divide by 8.</p>
+            <p>Example: \( (83)_{10} \)</p>
+            <pre><code>83 ÷ 8 = 10 remainder 3
+10 ÷ 8 =  1 remainder 2
+ 1 ÷ 8 =  0 remainder 1</code></pre>
+            <p>Reading upward: \(\boxed{123_8}\)</p>
+        </div>
+
+        <!-- ========= 17. DECIMAL TO HEX ========= -->
+        <h2>17. Decimal → Hexadecimal</h2>
+        <div class="card card-pink">
+            <p>Repeatedly divide by 16.</p>
+            <p>Example: \( (254)_{10} \)</p>
+            <pre><code>254 ÷ 16 = 15 remainder 14
+ 15 ÷ 16 =  0 remainder 15</code></pre>
+            <p>14 = E, 15 = F → \(\boxed{FE_{16}}\)</p>
+        </div>
+
+        <!-- ========= 18. BINARY TO OCTAL ========= -->
+        <h2>18. Binary → Octal</h2>
+        <div class="card card-blue">
+            <p>Group into <span class="highlight-green">3 bits</span>, starting from binary point.</p>
+            <p>Example: \( (1101011)_2 \)</p>
+            <pre><code>1 | 101 | 011  →  pad left: 001 | 101 | 011
+001 = 1, 101 = 5, 011 = 3</code></pre>
+            <p>\(\boxed{153_8}\)</p>
+        </div>
+
+        <!-- ========= 19. BINARY TO HEX ========= -->
+        <h2>19. Binary → Hexadecimal</h2>
+        <div class="card card-green">
+            <p>Group into <span class="highlight-purple">4 bits</span>.</p>
+            <p>Example: \( (10110110)_2 \)</p>
+            <pre><code>1011 | 0110
+1011 = B, 0110 = 6</code></pre>
+            <p>\(\boxed{B6_{16}}\)</p>
+        </div>
+
+        <!-- ========= 20. OCTAL TO BINARY ========= -->
+        <h2>20. Octal → Binary</h2>
+        <div class="card card-yellow">
+            <p>Replace each octal digit with its 3-bit equivalent.</p>
+            <p>Example: \( (572)_8 \)</p>
+            <pre><code>5 = 101, 7 = 111, 2 = 010</code></pre>
+            <p>\(\boxed{572_8 = 101111010_2}\)</p>
+        </div>
+
+        <!-- ========= 21. HEX TO BINARY ========= -->
+        <h2>21. Hexadecimal → Binary</h2>
+        <div class="card card-pink">
+            <p>Replace each hex digit with its 4-bit equivalent.</p>
+            <p>Example: \( (3A7)_{16} \)</p>
+            <pre><code>3 = 0011, A = 1010, 7 = 0111</code></pre>
+            <p>\(3A7_{16} = 0011\;1010\;0111_2\) → remove leading zeros → \(\boxed{1110100111_2}\)</p>
+        </div>
+
+        <!-- ========= 22. SHORTCUT ========= -->
+        <h2>22. Binary ↔ Octal ↔ Hex Shortcut</h2>
+        <div class="sticky-note sticky-note-blue rotate-left">
+            <strong>⚡ Remember:</strong> Binary → Octal: group 3 bits<br>
+            Binary → Hex: group 4 bits
+        </div>
+        <div class="card card-purple">
+            <p>Binary: <code>101101111010</code></p>
+            <p>Octal: <code>101 | 101 | 111 | 010</code> → <code>5 5 7 2</code> = <span class="highlight-green">5572₈</span></p>
+            <p>Hex: <code>1011 | 0111 | 1010</code> → <code>B 7 A</code> = <span class="highlight-pink">B7A₁₆</span></p>
+        </div>
+
+        <!-- ========= 23. LEADING ZEROS ========= -->
+        <h2>23. Leading Zeros</h2>
+        <div class="card card-blue">
+            <p>Leading zeros do not change value: <code>00101101₂</code> = <code>101101₂</code></p>
+            <p>But they matter for fixed-width representation (e.g., 8-bit: <code>00101101</code>).</p>
+        </div>
+
+        <!-- ========= 24. TRAILING ZEROS ========= -->
+        <h2>24. Trailing Zeros</h2>
+        <div class="card card-green">
+            <p>Trailing zeros after decimal point don't change value: \( (101.100)_2 = (101.1)_2 \)</p>
+        </div>
+
+        <!-- ========= 25. IMPORTANT GATE CONCEPTS ========= -->
+        <h2>25. Important GATE Concepts</h2>
+        <div style="display: flex; gap: 1.2rem; flex-wrap: wrap;">
+            <div class="card card-yellow" style="flex: 1; min-width: 180px;">
+                <h3 style="margin-top: 0;">Powers of 2</h3>
+                <pre><code>2⁰ = 1
+2¹ = 2
+2² = 4
+2³ = 8
+2⁴ = 16
+2⁵ = 32
+2⁶ = 64
+2⁷ = 128
+2⁸ = 256
+2¹⁰ = 1024</code></pre>
+            </div>
+            <div class="card card-pink" style="flex: 1; min-width: 180px;">
+                <h3 style="margin-top: 0;">Powers of 16</h3>
+                <pre><code>16⁰ = 1
+16¹ = 16
+16² = 256
+16³ = 4096</code></pre>
+                <h3>Powers of 8</h3>
+                <pre><code>8⁰ = 1
+8¹ = 8
+8² = 64
+8³ = 512</code></pre>
+            </div>
+        </div>
+
+        <!-- ========= 26. GATE QUICK FACTS ========= -->
+        <h2>26. GATE Quick Facts</h2>
+        <div class="card card-blue">
+            <table class="conversion-table">
+                <thead><tr><th>Concept</th><th>Important Fact</th></tr></thead>
+                <tbody>
+                    <tr><td>Binary base</td><td>2</td></tr>
+                    <tr><td>Octal base</td><td>8</td></tr>
+                    <tr><td>Decimal base</td><td>10</td></tr>
+                    <tr><td>Hexadecimal base</td><td>16</td></tr>
+                    <tr><td>Binary digits</td><td>0, 1</td></tr>
+                    <tr><td>Octal digits</td><td>0–7</td></tr>
+                    <tr><td>Decimal digits</td><td>0–9</td></tr>
+                    <tr><td>Hexadecimal digits</td><td>0–9, A–F</td></tr>
+                    <tr><td>1 octal digit</td><td>3 bits</td></tr>
+                    <tr><td>1 hex digit</td><td>4 bits</td></tr>
+                    <tr><td>1 nibble</td><td>4 bits</td></tr>
+                    <tr><td>1 byte</td><td>8 bits</td></tr>
+                    <tr><td>MSB</td><td>Leftmost bit</td></tr>
+                    <tr><td>LSB</td><td>Rightmost bit</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ========= 27. COMMON MISTAKES ========= -->
+        <h2>27. Common GATE Mistakes</h2>
+        <div class="card card-pink">
+            <h3>❌ Mistake 1 — Invalid digits</h3>
+            <p><code>(102)₂</code> is invalid (binary only 0,1)</p>
+            <h3>❌ Mistake 2 — Wrong grouping</h3>
+            <p>Binary→Octal: 3 bits; Binary→Hex: 4 bits</p>
+            <h3>❌ Mistake 3 — Reading remainders wrong</h3>
+            <p>Decimal→binary/octal/hex: read <span class="highlight-yellow">bottom → top</span></p>
+            <h3>❌ Mistake 4 — Forgetting fractional weights</h3>
+            <p>After radix point: \(r^{-1}, r^{-2}, r^{-3}, \ldots\) not \(r^1, r^2, r^3\)</p>
+        </div>
+
+        <!-- ========= 28. SUMMARY ========= -->
+        <h2>28. Summary</h2>
+        <div class="sticky-note sticky-note-green rotate-left" style="max-width: 100%;">
+            <strong>🎯 GATE CSE must-know:</strong><br>
+            Binary (2) · Octal (8) · Decimal (10) · Hex (16)<br>
+            \(2^3 = 8\) → 1 octal digit = 3 bits<br>
+            \(2^4 = 16\) → 1 hex digit = 4 bits<br>
+            Master: positional representation, base conversion, binary fractions, MSB/LSB, valid digits, powers, fast conversion!
+        </div>
+
+        <div class="divider"></div>
+        <p style="text-align: center; font-family: 'Caveat', cursive; font-size: 2rem; color: #b13e3e;">
+            ✏️ Happy studying! You've got this! 🚀
+        </p>
+    </div>
+
+    <script src="01_number_systems.js"></script>
+</body>
+</html>

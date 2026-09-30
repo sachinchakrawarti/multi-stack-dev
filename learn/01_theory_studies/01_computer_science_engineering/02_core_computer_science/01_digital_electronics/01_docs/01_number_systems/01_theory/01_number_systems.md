@@ -1005,21 +1005,445 @@ For GATE CSE, become comfortable with:
 
 ---
 
-## Next Topic
+/* =========================================================
+   GATE CSE — Handwritten Notes Style
+   Digital Electronics / Number Systems
+   ========================================================= */
 
-**`02_base_conversion.md`**
+/* Google Font:
+   Add this to your HTML <head>:
 
-This should go deeper into:
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+*/
 
-* Decimal → Binary
-* Binary → Decimal
-* Decimal → Octal
-* Octal → Decimal
-* Decimal → Hexadecimal
-* Hexadecimal → Decimal
-* Binary ↔ Octal
-* Binary ↔ Hexadecimal
-* Octal ↔ Hexadecimal
-* Fractional conversions
-* Repeated multiplication method
-* GATE-level conversion problems
+:root {
+    --paper: #fffdf5;
+    --ink: #202020;
+    --heading: #111111;
+    --line: #d9e6f2;
+    --margin-line: #efb0b0;
+    --code-bg: #f5f2e8;
+    --border: #c9c3b5;
+    --highlight: #fff2a8;
+}
+
+/* =========================================================
+   Page
+   ========================================================= */
+
+body {
+    margin: 0;
+    padding: 40px 60px;
+
+    background-color: var(--paper);
+
+    color: var(--ink);
+
+    font-family: "Kalam", "Patrick Hand", "Comic Sans MS", cursive;
+    font-size: 19px;
+    line-height: 1.75;
+
+    letter-spacing: 0.2px;
+}
+
+
+/* Notebook paper */
+
+body {
+    background-image:
+        linear-gradient(
+            to right,
+            transparent 0,
+            transparent 74px,
+            var(--margin-line) 75px,
+            transparent 76px
+        ),
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0,
+            transparent 38px,
+            var(--line) 39px,
+            transparent 40px
+        );
+}
+
+
+/* =========================================================
+   Main document
+   ========================================================= */
+
+main,
+.markdown-body,
+.markdown {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px 70px 80px 100px;
+}
+
+
+/* =========================================================
+   Headings
+   ========================================================= */
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--heading);
+
+    font-family: "Kalam", "Patrick Hand", cursive;
+
+    font-weight: 700;
+
+    line-height: 1.3;
+
+    margin-top: 45px;
+    margin-bottom: 18px;
+}
+
+
+/* Main title */
+
+h1 {
+    font-size: 42px;
+
+    text-align: center;
+
+    margin-top: 20px;
+    margin-bottom: 45px;
+
+    border-bottom: 3px solid var(--ink);
+
+    padding-bottom: 12px;
+
+    transform: rotate(-0.4deg);
+}
+
+
+/* Section */
+
+h2 {
+    font-size: 31px;
+
+    border-bottom: 2px solid var(--ink);
+
+    display: inline-block;
+
+    padding-right: 25px;
+
+    transform: rotate(-0.5deg);
+}
+
+
+/* Subsection */
+
+h3 {
+    font-size: 25px;
+
+    text-decoration: underline;
+
+    text-decoration-thickness: 2px;
+}
+
+
+/* =========================================================
+   Paragraphs
+   ========================================================= */
+
+p {
+    margin: 15px 0;
+}
+
+
+/* =========================================================
+   Bold text
+   ========================================================= */
+
+strong {
+    font-weight: 700;
+
+    text-decoration: underline;
+
+    text-decoration-thickness: 1px;
+}
+
+
+/* =========================================================
+   Lists
+   ========================================================= */
+
+ul,
+ol {
+    padding-left: 35px;
+
+    margin-top: 12px;
+    margin-bottom: 20px;
+}
+
+li {
+    margin: 6px 0;
+}
+
+
+/* =========================================================
+   Tables
+   ========================================================= */
+
+table {
+    width: 90%;
+
+    margin: 25px auto;
+
+    border-collapse: collapse;
+
+    font-family: "Kalam", "Patrick Hand", cursive;
+
+    background: rgba(255, 255, 255, 0.35);
+}
+
+th,
+td {
+    border: 2px solid var(--border);
+
+    padding: 8px 14px;
+
+    text-align: left;
+}
+
+th {
+    font-weight: 700;
+
+    background: rgba(255, 242, 168, 0.55);
+
+    border-bottom: 3px solid var(--ink);
+}
+
+
+/* =========================================================
+   Inline code
+   ========================================================= */
+
+code {
+    font-family: "Courier New", monospace;
+
+    font-size: 0.9em;
+
+    background: rgba(245, 242, 232, 0.9);
+
+    border: 1px solid #d5d0c5;
+
+    border-radius: 4px;
+
+    padding: 2px 6px;
+}
+
+
+/* =========================================================
+   Code blocks
+   ========================================================= */
+
+pre {
+    position: relative;
+
+    margin: 25px 15px;
+
+    padding: 18px 25px;
+
+    background: var(--code-bg);
+
+    border-left: 4px solid var(--ink);
+
+    border-radius: 3px;
+
+    overflow-x: auto;
+
+    box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.08);
+
+    transform: rotate(-0.15deg);
+}
+
+pre code {
+    background: none;
+
+    border: none;
+
+    padding: 0;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 16px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   Mathematics
+   ========================================================= */
+
+/*
+   Works with MathJax-rendered equations.
+*/
+
+mjx-container {
+    font-size: 1.15em !important;
+
+    margin: 18px 0 !important;
+}
+
+
+/* Display equations */
+
+mjx-container[display="true"] {
+    padding: 10px 0;
+}
+
+
+/* =========================================================
+   Blockquotes
+   ========================================================= */
+
+blockquote {
+    margin: 25px 20px;
+
+    padding: 12px 25px;
+
+    border-left: 5px solid var(--ink);
+
+    background: rgba(255, 242, 168, 0.35);
+
+    font-style: italic;
+
+    transform: rotate(-0.2deg);
+}
+
+
+/* =========================================================
+   Horizontal rules
+   ========================================================= */
+
+hr {
+    border: none;
+
+    border-top: 2px dashed var(--ink);
+
+    margin: 45px 0;
+}
+
+
+/* =========================================================
+   Highlight important information
+   ========================================================= */
+
+mark {
+    background: var(--highlight);
+
+    padding: 2px 5px;
+
+    border-radius: 3px;
+}
+
+
+/* =========================================================
+   Links
+   ========================================================= */
+
+a {
+    color: var(--ink);
+
+    text-decoration-thickness: 2px;
+
+    text-underline-offset: 3px;
+}
+
+
+/* =========================================================
+   Checkboxes
+   ========================================================= */
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+
+    vertical-align: middle;
+}
+
+
+/* =========================================================
+   Handwritten emphasis
+   ========================================================= */
+
+em {
+    font-style: italic;
+}
+
+
+/* =========================================================
+   Images / diagrams
+   ========================================================= */
+
+img {
+    max-width: 100%;
+
+    display: block;
+
+    margin: 25px auto;
+
+    border: 1px solid #c9c3b5;
+
+    box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================================================
+   Mobile
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 20px 15px;
+
+        font-size: 17px;
+
+        background-image:
+            repeating-linear-gradient(
+                to bottom,
+                transparent 0,
+                transparent 36px,
+                var(--line) 37px,
+                transparent 38px
+            );
+    }
+
+    main,
+    .markdown-body,
+    .markdown {
+        padding: 15px 20px 50px 35px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    h2 {
+        font-size: 26px;
+    }
+
+    h3 {
+        font-size: 22px;
+    }
+
+    table {
+        width: 100%;
+
+        font-size: 15px;
+    }
+
+    th,
+    td {
+        padding: 6px 8px;
+    }
+}
