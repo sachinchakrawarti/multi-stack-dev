@@ -1,5 +1,5 @@
 {
-  "name": "bookqubit extra",
+  "name": "multi stack dev",
   "version": "1.0.0",
   "description": "Multi-stack development with auto-push, achievements, and reporting",
   "main": "auto-push.js",
