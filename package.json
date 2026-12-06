@@ -1,12 +1,14 @@
 {
-  "name": "multi-stack-dev",
+  "name": "bookqubit extra",
   "version": "1.0.0",
   "description": "Multi-stack development with auto-push, achievements, and reporting",
   "main": "auto-push.js",
   "scripts": {
     "git": "node auto-push.js",
     "start": "node auto-push.js",
-    "watch": "node auto-push.js"
+    "watch": "node auto-push.js",
+    "web": "npm --prefix web run dev",
+    "prasang": "node app_start.js"
   },
   "devDependencies": {
     "@marp-team/marp-cli": "^4.4.1",
@@ -21,14 +23,14 @@
     "simple-git": "^3.36.0"
   },
   "dependencies": {
-    "@darshio/vivid": "^0.1.1",
+    "@libsql/client": "^0.18.0",
     "@mdx-js/mdx": "^3.1.1",
+    "@remotion/cli": "4.0.513",
     "cors": "^2.8.6",
-    "docx": "^9.7.1",
     "dotenv": "^17.4.2",
     "ejs": "^6.0.1",
     "express": "^5.2.1",
-    "marked": "^18.0.7",
-    "morgan": "^1.11.0"
+    "morgan": "^1.11.0",
+    "remotion": "4.0.513"
   }
 }

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0001 — Introduction to Machine Learning</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap"
+      rel="stylesheet">
+
+<style>
+
+@page {
+    size: A4;
+    margin: 14mm 12mm;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: #e9edf3;
+    color: #263d65;
+    font-family: "Patrick Hand", "Segoe Print", sans-serif;
+    font-size: 18px;
+    line-height: 1.65;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.paper {
+    max-width: 850px;
+    margin: auto;
+    padding: 35px 45px 45px 65px;
+    background-color: #fffef8;
+    background-image:
+        linear-gradient(to right,
+            transparent 0, transparent 35px,
+            rgba(220,80,80,0.35) 36px, transparent 37px),
+        repeating-linear-gradient(to bottom,
+            transparent 0, transparent 32px,
+            rgba(110,155,210,0.25) 33px, transparent 34px);
+    box-shadow: 0 3px 14px #0002;
+    overflow-wrap: anywhere;
+}
+
+h1 { color:#1756a9; font-size:32px; line-height:1.3;
+     border-bottom:3px solid #5594e8; padding-bottom:8px; }
+h2 { color:#773db5; font-size:26px; margin-top:26px;
+     border-bottom:1px solid #d4b7f2; }
+h3 { color:#00856a; font-size:22px; }
+h4, h5, h6 { color:#bf6517; }
+strong { color:#174fa0; }
+em { color:#a13b83; }
+
+blockquote {
+    margin:12px 0; padding:8px 14px;
+    background:#eaf3ff; color:#31547c;
+    border-left:4px solid #4385d6;
+}
+
+li { margin-bottom:5px; }
+li::marker { color:#df8a20; }
+
+code, pre { font-family: Consolas, monospace; font-size:13px; }
+code { color:#a12d70; background:#f9eafa; padding:2px 4px; border-radius:3px; }
+pre  { white-space:pre-wrap; overflow-wrap:anywhere;
+       background:#f0f4fa; color:#23416b;
+       border-left:4px solid #5485c6; padding:12px;
+       border-radius:4px; line-height:1.4; }
+pre code { background:transparent; color:inherit; }
+
+table { width:100%; border-collapse:collapse; font-size:15px; }
+th { background:#3973bd; color:white; }
+th, td { border:1px solid #a7bbd8; padding:7px; text-align:left; }
+tr:nth-child(even) td { background:#f0f6ff; }
+
+hr { border:0; border-top:2px dashed #b8c9e5; margin:22px 0; }
+
+.page-break {
+    page-break-after: always;
+    break-after: page;
+    border-top: 2px dashed #b8c9e5;
+    margin: 30px 0;
+}
+
+/* Screen-only toolbar hint */
+.print-hint {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: #1756a9; color: white;
+    padding: 10px; text-align: center;
+    font-family: system-ui, sans-serif; font-size: 14px;
+    z-index: 9999;
+    box-shadow: 0 2px 8px #0003;
+}
+.print-hint button {
+    margin-left: 12px; padding: 4px 12px;
+    background: white; color: #1756a9;
+    border: none; border-radius: 4px; cursor: pointer;
+    font-weight: bold;
+}
+
+@media print {
+    body { padding:0; background-color:#fffef8; }
+    .paper {
+        max-width: none; margin: 0;
+        padding: 5px 10px 5px 35px;
+        box-shadow: none;
+    }
+    h1, h2, h3, h4 { break-after: avoid; }
+    blockquote, table { break-inside: avoid; }
+    pre { break-inside: auto; }
+    .print-hint, .page-break { display: none; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="print-hint">
+    Press <b>Ctrl + P</b> → <b>Save as PDF</b> → enable <b>Background graphics</b>.
+    <button onclick="window.print()">Save as PDF</button>
+</div>
+
+<main class="paper">
+<h1 id="0001-introduction-to-machine-learning">0001 — Introduction to Machine Learning</h1>
+<p><strong>Subject:</strong> Machine Learning<br />
+<strong>Chapter:</strong> 01 — Fundamentals<br />
+<strong>Level:</strong> Beginner</p>
+<hr />
+<h2 id="1-what-is-machine-learning">1. What Is Machine Learning?</h2>
+<p><strong>Definition:</strong></p>
+<p>Machine Learning (ML) is a branch of Artificial Intelligence (AI) that enables computers to learn patterns from data and use those patterns to make predictions or decisions.</p>
+<p>Instead of programming every rule manually, we provide data to a learning algorithm so it can learn useful relationships.</p>
+<p><strong>Remember:</strong> Machine Learning learns patterns from data.</p>
+<h3 id="example">Example</h3>
+<p>We provide a computer with historical information about study hours and exam scores.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Study Hours</th>
+<th style="text-align: right;">Exam Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">35</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">42</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">55</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">67</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">78</td>
+</tr>
+</tbody>
+</table>
+<p>The model learns a relationship between study hours and exam scores.</p>
+<p>It can then estimate a score for a student who studies for 6 hours.</p>
+<p><em>Note: The prediction is an estimate, not a guarantee.</em></p>
+<hr />
+<h2 id="2-how-does-machine-learning-work">2. How Does Machine Learning Work?</h2>
+<pre><code class="language-text">       ┌─────────────────┐
+       │   Collect Data  │
+       └────────┬────────┘
+                │
+                ▼
+       ┌─────────────────┐
+       │  Prepare Data   │
+       └────────┬────────┘
+                │
+                ▼
+       ┌─────────────────┐
+       │ Train Algorithm │
+       └────────┬────────┘
+                │
+                ▼
+       ┌─────────────────┐
+       │  Trained Model  │
+       └────────┬────────┘
+                │
+                ▼
+       ┌─────────────────┐
+       │ Make Prediction │
+       └─────────────────┘
+</code></pre>
+<h3 id="the-five-basic-steps">The five basic steps</h3>
+<ol>
+<li><strong>Collect</strong> — Gather useful data.</li>
+<li><strong>Prepare</strong> — Clean and organize the data.</li>
+<li><strong>Train</strong> — Allow an algorithm to learn patterns.</li>
+<li><strong>Evaluate</strong> — Test the model using unseen data.</li>
+<li><strong>Predict</strong> — Use the trained model on new inputs.</li>
+</ol>
+<hr />
+<h2 id="3-traditional-programming-vs-machine-learning">3. Traditional Programming vs. Machine Learning</h2>
+<h3 id="traditional-programming">Traditional programming</h3>
+<p>A programmer writes explicit instructions.</p>
+<pre><code class="language-text">Input + Rules
+      │
+      ▼
+   Program
+      │
+      ▼
+    Output
+</code></pre>
+<p>Example:</p>
+<pre><code class="language-python">price = 100
+quantity = 3
+
+total = price * quantity
+
+print(total)
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">300
+</code></pre>
+<h3 id="machine-learning">Machine Learning</h3>
+<p>An algorithm learns patterns from training examples.</p>
+<pre><code class="language-text">Training Data + Algorithm
+            │
+            ▼
+       Trained Model
+            │
+            ▼
+         New Data
+            │
+            ▼
+         Prediction
+</code></pre>
+<p><strong>Main difference:</strong> Traditional programming relies on rules written by developers. Machine Learning uses data to learn patterns that help solve a problem.</p>
+<hr />
+<h2 id="4-important-machine-learning-terms">4. Important Machine Learning Terms</h2>
+<h3 id="41-dataset">4.1 Dataset</h3>
+<p>A <strong>dataset</strong> is a collection of related data used for analysis or model development.</p>
+<p>Example: A table containing study hours and exam scores.</p>
+<h3 id="42-feature-x">4.2 Feature (X)</h3>
+<p>A <strong>feature</strong> is an input variable used by a model.</p>
+<p>Example: Study hours.</p>
+<h3 id="43-target-y">4.3 Target (y)</h3>
+<p>A <strong>target</strong> is the value a supervised learning model is trained to predict.</p>
+<p>Example: Exam score.</p>
+<h3 id="44-algorithm">4.4 Algorithm</h3>
+<p>An <strong>algorithm</strong> is a method used to learn patterns from data.</p>
+<p>Examples:</p>
+<ul>
+<li>Linear Regression</li>
+<li>Decision Tree</li>
+<li>Random Forest</li>
+<li>K-Means</li>
+</ul>
+<h3 id="45-model">4.5 Model</h3>
+<p>A <strong>model</strong> is the result of training an algorithm on data. It can use learned patterns to produce predictions.</p>
+<h3 id="46-training">4.6 Training</h3>
+<p><strong>Training</strong> is the process of fitting a model to data so it can learn patterns.</p>
+<h3 id="47-prediction">4.7 Prediction</h3>
+<p>A <strong>prediction</strong> is an output generated by a trained model for a given input.</p>
+<hr />
+<h2 id="5-types-of-machine-learning">5. Types of Machine Learning</h2>
+<h3 id="type-1-supervised-learning">Type 1 — Supervised Learning</h3>
+<p>The algorithm learns from examples that include known answers, called labels or targets.</p>
+<p><strong>Examples:</strong></p>
+<ul>
+<li>Predicting house prices</li>
+<li>Detecting spam emails</li>
+<li>Predicting exam scores</li>
+</ul>
+<p>Two common tasks:</p>
+<ul>
+<li><strong>Regression:</strong> Predicts numerical values.</li>
+<li><strong>Classification:</strong> Predicts categories.</li>
+</ul>
+<h3 id="type-2-unsupervised-learning">Type 2 — Unsupervised Learning</h3>
+<p>The algorithm searches for patterns or groups in data without supplied target labels.</p>
+<p><strong>Examples:</strong></p>
+<ul>
+<li>Grouping similar books</li>
+<li>Customer segmentation</li>
+<li>Discovering patterns in purchasing data</li>
+</ul>
+<h3 id="type-3-reinforcement-learning">Type 3 — Reinforcement Learning</h3>
+<p>An agent learns by interacting with an environment and receiving rewards or penalties.</p>
+<p><strong>Examples:</strong></p>
+<ul>
+<li>Game-playing agents</li>
+<li>Robot navigation</li>
+<li>Learning control strategies</li>
+</ul>
+<h3 id="quick-comparison">Quick comparison</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Learns from</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Supervised</td>
+<td>Labeled examples</td>
+<td>Exam score prediction</td>
+</tr>
+<tr>
+<td>Unsupervised</td>
+<td>Unlabeled data</td>
+<td>Grouping similar books</td>
+</tr>
+<tr>
+<td>Reinforcement</td>
+<td>Rewards and interactions</td>
+<td>Game-playing agent</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-ai-vs-ml-vs-deep-learning">6. AI vs. ML vs. Deep Learning</h2>
+<pre><code class="language-text">Artificial Intelligence (AI)
+            │
+            ▼
+     Machine Learning
+            │
+            ▼
+       Deep Learning
+            │
+            ▼
+     Deep Neural Networks
+</code></pre>
+<ul>
+<li><strong>Artificial Intelligence (AI):</strong> The broader field of creating systems that perform tasks associated with intelligence.</li>
+<li><strong>Machine Learning (ML):</strong> A branch of AI that learns patterns from data.</li>
+<li><strong>Deep Learning (DL):</strong> A branch of ML that uses neural networks with multiple layers.</li>
+<li><strong>Generative AI:</strong> AI that generates content such as text, images, audio, and code. Many modern generative AI systems use deep learning.</li>
+</ul>
+<p><em>Remember: Not every AI system uses Machine Learning, and not every ML model uses Deep Learning.</em></p>
+<hr />
+<h2 id="7-applications-of-machine-learning">7. Applications of Machine Learning</h2>
+<p><strong>Healthcare</strong>
+- Medical image analysis
+- Risk estimation
+- Analysis of medical data</p>
+<p><strong>Finance</strong>
+- Fraud detection
+- Credit-risk analysis
+- Market-data analysis</p>
+<p><strong>E-commerce</strong>
+- Product recommendations
+- Demand forecasting
+- Customer segmentation</p>
+<p><strong>Education</strong>
+- Personalized learning
+- Student performance analysis
+- Educational recommendations</p>
+<p><strong>Books</strong>
+- Book recommendations
+- Genre classification
+- Similar-book discovery</p>
+<p><strong>Financial Markets</strong>
+- Historical price analysis
+- Volatility estimation
+- Strategy testing</p>
+<p><em>Important: Machine Learning predictions are uncertain. Past market patterns do not guarantee future performance.</em></p>
+<hr />
+<h2 id="8-python-libraries-for-machine-learning">8. Python Libraries for Machine Learning</h2>
+<table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NumPy</td>
+<td>Numerical computing</td>
+</tr>
+<tr>
+<td>pandas</td>
+<td>Data analysis</td>
+</tr>
+<tr>
+<td>Matplotlib</td>
+<td>Data visualization</td>
+</tr>
+<tr>
+<td>scikit-learn</td>
+<td>Traditional ML algorithms</td>
+</tr>
+<tr>
+<td>TensorFlow</td>
+<td>Deep learning</td>
+</tr>
+<tr>
+<td>PyTorch</td>
+<td>Deep learning</td>
+</tr>
+</tbody>
+</table>
+<p>We will learn these libraries gradually through practical examples.</p>
+<hr />
+<h2 id="9-first-practical-example">9. First Practical Example</h2>
+<p>Let's calculate an illustrative exam-score estimate using Python.</p>
+<pre><code class="language-python">study_hours = 6
+
+predicted_score = 10 * study_hours + 25
+
+print(&quot;Study Hours:&quot;, study_hours)
+print(&quot;Estimated Score:&quot;, predicted_score)
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">Study Hours: 6
+Estimated Score: 85
+</code></pre>
+<p><strong>Important:</strong> This is a manually defined formula, not a trained ML model. We will train a real model in a later lesson.</p>
+<hr />
+<h2 id="10-common-beginner-mistakes">10. Common Beginner Mistakes</h2>
+<ol>
+<li>Training a model with poor-quality data.</li>
+<li>Ignoring missing values.</li>
+<li>Testing a model only on training data.</li>
+<li>Assuming a more complex model is always better.</li>
+<li>Confusing correlation with causation.</li>
+<li>Ignoring overfitting.</li>
+<li>Assuming predictions are always correct.</li>
+</ol>
+<p><strong>Good practice:</strong> Understand the data, choose an appropriate algorithm, and evaluate the results.</p>
+<hr />
+<h2 id="11-quick-revision">11. Quick Revision</h2>
+<ul>
+<li>Machine Learning is a branch of AI.</li>
+<li>ML algorithms learn patterns from data.</li>
+<li>Features are inputs.</li>
+<li>Targets are values to predict in supervised learning.</li>
+<li>Training produces a fitted model.</li>
+<li>Regression predicts numerical values.</li>
+<li>Classification predicts categories.</li>
+<li>Unsupervised learning discovers patterns without supplied labels.</li>
+<li>Reinforcement learning uses rewards from interactions.</li>
+<li>Evaluation helps determine whether a model generalizes to new data.</li>
+</ul>
+<hr />
+<h2 id="12-practice-questions">12. Practice Questions</h2>
+<p>Answer these in your own words.</p>
+<ol>
+<li>What is Machine Learning?</li>
+<li>How does ML differ from traditional programming?</li>
+<li>What is a dataset?</li>
+<li>What is the difference between a feature and a target?</li>
+<li>What is a trained model?</li>
+<li>Explain supervised, unsupervised, and reinforcement learning.</li>
+<li>What is the difference between regression and classification?</li>
+<li>Give three real-world applications of ML.</li>
+<li>Why do we evaluate models on unseen data?</li>
+<li>Explain AI, ML, and Deep Learning.</li>
+</ol>
+<h3 id="practical-exercise">Practical exercise</h3>
+<p>Create a dataset with five examples of study hours and exam scores.</p>
+<p>Identify:</p>
+<ul>
+<li>Features (X)</li>
+<li>Target (y)</li>
+<li>Learning type</li>
+<li>A possible prediction task</li>
+</ul>
+<hr />
+<h2 id="13-next-lesson">13. Next Lesson</h2>
+<p><strong>0002 — Artificial Intelligence vs. Machine Learning vs. Deep Learning</strong></p>
+<p>We will compare the three concepts with examples, ASCII diagrams, and Python-oriented explanations.</p>
+<hr />
+<p><strong>Course:</strong> Machine Learning Fundamentals<br />
+<strong>Lesson:</strong> 0001<br />
+<strong>Difficulty:</strong> Beginner<br />
+<strong>Prerequisites:</strong> Basic computer knowledge; Python is helpful but not required.</p>
+</main>
+
+<script>
+
+</script>
+</body>
+</html>
