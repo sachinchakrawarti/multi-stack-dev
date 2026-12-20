@@ -1,0 +1,1 @@
+D:\Projects\done\multi-stack-dev\learn\02_programming_languages\rust\hello_world\target\debug\hello_world.exe: D:\Projects\done\multi-stack-dev\learn\02_programming_languages\rust\hello_world\src\main.rs
